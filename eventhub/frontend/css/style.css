@@ -1,0 +1,299 @@
+/* ===== EventHub Design Tokens ===== */
+:root {
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-ink: #1a1f2b;
+  --color-ink-soft: #5b6472;
+  --color-navy: #1e2a4a;
+  --color-navy-light: #2c3d68;
+  --color-emerald: #1f9d6b;
+  --color-emerald-soft: #e4f5ee;
+  --color-gold: #e8a33d;
+  --color-border: #e4e7ec;
+  --color-danger: #d64545;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --shadow-card: 0 2px 10px rgba(26, 31, 43, 0.06);
+  --shadow-card-hover: 0 12px 28px rgba(26, 31, 43, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  min-height: 100vh;
+}
+
+h1, h2, h3, .display-font {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a { text-decoration: none; }
+
+/* ===== Navbar ===== */
+.eh-navbar {
+  background: var(--color-navy);
+  padding: 0.9rem 0;
+}
+.eh-navbar .brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.eh-navbar .brand span { color: var(--color-gold); }
+.eh-navbar .nav-link {
+  color: rgba(255,255,255,0.78);
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+.eh-navbar .nav-link:hover,
+.eh-navbar .nav-link.active { color: #fff; }
+.eh-navbar .btn-eh-accent {
+  background: var(--color-emerald);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 1.1rem;
+}
+.eh-navbar .btn-eh-accent:hover { background: #187f57; color: #fff; }
+
+/* ===== Buttons ===== */
+.btn-eh-primary {
+  background: var(--color-navy);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+}
+.btn-eh-primary:hover { background: var(--color-navy-light); color: #fff; }
+
+.btn-eh-outline {
+  background: transparent;
+  color: var(--color-navy);
+  border: 1.5px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  padding: 0.55rem 1.3rem;
+}
+.btn-eh-outline:hover { background: var(--color-navy); color: #fff; }
+
+.btn-eh-danger {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1.5px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+.btn-eh-danger:hover { background: var(--color-danger); color: #fff; }
+
+/* ===== Hero ===== */
+.eh-hero {
+  background: var(--color-navy);
+  color: #fff;
+  padding: 4.5rem 0 5.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.eh-hero::after {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(31,157,107,0.35), transparent 70%);
+}
+.eh-hero h1 {
+  font-size: 2.9rem;
+  max-width: 600px;
+}
+.eh-hero p { color: rgba(255,255,255,0.75); max-width: 520px; font-size: 1.05rem; }
+
+.eh-search-bar {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-hover);
+  padding: 0.9rem;
+  margin-top: -3rem;
+  position: relative;
+  z-index: 5;
+}
+
+/* ===== Event Ticket Card (signature element) ===== */
+.eh-ticket {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.eh-ticket:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.eh-ticket .ticket-image {
+  height: 160px;
+  background: linear-gradient(135deg, var(--color-navy), var(--color-navy-light));
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.85);
+}
+.eh-ticket .ticket-image img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.eh-ticket .ticket-category {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(255,255,255,0.92);
+  color: var(--color-navy);
+  font-size: 0.72rem; font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+}
+/* Перфорация - фирменный элемент, имитирующий отрывной билет */
+.eh-ticket .ticket-perforation {
+  height: 0;
+  border-top: 2px dashed var(--color-border);
+  position: relative;
+  margin: 0 14px;
+}
+.eh-ticket .ticket-perforation::before,
+.eh-ticket .ticket-perforation::after {
+  content: '';
+  position: absolute; top: -8px;
+  width: 16px; height: 16px;
+  background: var(--color-bg);
+  border-radius: 50%;
+}
+.eh-ticket .ticket-perforation::before { left: -22px; }
+.eh-ticket .ticket-perforation::after { right: -22px; }
+
+.eh-ticket .ticket-body {
+  padding: 1.1rem 1.2rem 1.3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.eh-ticket .ticket-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--color-ink);
+}
+.eh-ticket .ticket-meta {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+.eh-ticket .ticket-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+}
+.eh-ticket .ticket-price {
+  font-weight: 700;
+  color: var(--color-navy);
+  font-family: var(--font-display);
+}
+.eh-ticket .ticket-seats {
+  font-size: 0.78rem;
+  color: var(--color-emerald);
+  font-weight: 600;
+}
+.eh-ticket .ticket-seats.low { color: var(--color-danger); }
+
+/* ===== Cards / Panels ===== */
+.eh-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.6rem;
+}
+
+.eh-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+}
+.eh-badge.role-admin { background: #fde2e2; color: #b23434; }
+.eh-badge.role-organizer { background: var(--color-emerald-soft); color: var(--color-emerald); }
+.eh-badge.role-user { background: #e7ecf5; color: var(--color-navy); }
+
+.eh-stat-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.4rem;
+  text-align: center;
+}
+.eh-stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+.eh-stat-card .stat-label {
+  font-size: 0.82rem;
+  color: var(--color-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.eh-empty {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: var(--color-ink-soft);
+}
+.eh-empty i { font-size: 2.4rem; color: var(--color-border); }
+
+.form-control, .form-select {
+  border-radius: var(--radius-sm);
+  border-color: var(--color-border);
+  padding: 0.55rem 0.85rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-emerald);
+  box-shadow: 0 0 0 3px rgba(31,157,107,0.15);
+}
+
+.eh-toast-container { position: fixed; top: 1.2rem; right: 1.2rem; z-index: 2000; }
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--color-emerald);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eh-ticket, .eh-ticket:hover { transition: none; transform: none; }
+}
+
+footer.eh-footer {
+  background: var(--color-navy);
+  color: rgba(255,255,255,0.6);
+  padding: 2rem 0;
+  font-size: 0.85rem;
+  margin-top: 4rem;
+}
